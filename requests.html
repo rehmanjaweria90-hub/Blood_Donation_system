@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b3122f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <title>Live blood requests | LifeFlow</title>
+  <meta name="description" content="Browse open blood requests from partner hospitals, filter by blood type and urgency, and commit to donate.">
+</head>
+<body data-page="requests">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1><span class="live-dot"></span>Live blood requests</h1>
+      <p>Open requests from partner hospitals. Filter by blood type, then tell the hospital you are on your way.</p>
+    </div>
+  </section>
+
+  <main id="main" class="section" style="padding-top:1.5rem">
+    <div class="container">
+      <div class="notice" id="matchNote" hidden></div>
+
+      <div class="filter-chips" id="typeFilter" role="group" aria-label="Filter by blood type" style="margin-top:1rem"></div>
+
+      <div class="toolbar">
+        <div class="grow"><label class="sr-only" for="search">Search hospital or city</label><input id="search" type="search" placeholder="Search hospital or city"></div>
+        <div><label class="sr-only" for="urgency">Urgency</label>
+          <select id="urgency"><option value="all">All urgency levels</option><option value="critical">Critical</option><option value="urgent">Urgent</option><option value="normal">Planned</option></select></div>
+        <div><label class="sr-only" for="sort">Sort</label>
+          <select id="sort"><option value="urgency">Most urgent first</option><option value="new">Newest first</option><option value="need">Most donors needed</option></select></div>
+      </div>
+
+      <p class="muted" id="count" aria-live="polite"></p>
+      <div id="list"></div>
+    </div>
+  </main>
+
+  <!-- Confirmation modal for "I can donate" -->
+  <div class="modal" id="pledgeModal" hidden role="dialog" aria-modal="true" aria-labelledby="pledgeTitle">
+    <div class="modal-box">
+      <h2 id="pledgeTitle" style="font-size:1.5rem">Confirm your donation</h2>
+      <p class="muted" id="pledgeInfo"></p>
+      <div class="field"><label for="slot">When can you arrive?</label>
+        <select id="slot">
+          <option>Within 1 hour</option><option>Within 3 hours</option><option>Later today</option><option>Tomorrow morning</option>
+        </select></div>
+      <div class="row">
+        <button class="btn btn-ghost" data-close type="button">Cancel</button>
+        <button class="btn btn-primary" id="pledgeOk" type="button">Yes, I will donate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

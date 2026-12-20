@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b3122f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <title>Learn about blood donation | LifeFlow</title>
+  <meta name="description" content="Blood type compatibility chart, an eligibility checker, myths and facts, and what happens when you donate.">
+</head>
+<body data-page="learn">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Know before you give</h1>
+      <p>Understand blood types, check if you can donate today, and see what a donation visit looks like.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- COMPATIBILITY MATRIX -->
+    <section class="section" style="padding-top:2rem" id="compat">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Who can give to whom?</h2>
+          <p class="muted">Tap a donor blood type (row) to highlight every patient it can help.</p>
+        </div>
+        <div class="card table-wrap reveal"><table class="matrix" id="matrix"></table></div>
+        <p class="muted" id="matrixNote" aria-live="polite" style="margin-top:1rem"></p>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY CHECKER -->
+    <section class="section alt" id="eligibility">
+      <div class="container split">
+        <div class="reveal">
+          <h2>Can I donate today?</h2>
+          <p class="muted">Answer five quick questions. This is a general guide. Your blood service makes the final decision at the screening.</p>
+          <img src="assets/bag.svg" alt="Illustration of a blood donation bag" width="170" style="margin-top:1rem">
+        </div>
+        <form class="card reveal" id="checker" novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field"><label for="cAge">Your age</label><input id="cAge" type="number" min="1" max="120" placeholder="e.g. 29"></div>
+            <div class="field"><label for="cWeight">Your weight (kg)</label><input id="cWeight" type="number" min="20" max="250" placeholder="e.g. 65"></div>
+            <div class="field"><label for="cWeeks">Weeks since your last donation (0 if never)</label><input id="cWeeks" type="number" min="0" max="520" value="0"></div>
+            <label class="check"><input type="checkbox" id="cWell"> <span>I feel healthy today (no fever, cold or infection)</span></label>
+            <label class="check"><input type="checkbox" id="cInk"> <span>I had a tattoo, piercing or surgery in the last 4 months</span></label>
+            <button class="btn btn-primary" type="submit">Check my eligibility</button>
+          </div>
+          <div class="result-box notice" id="checkResult" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MYTHS VS FACTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><h2>Myths and facts</h2><p class="muted">Tap or hover a card to flip it.</p></div>
+        <div class="grid cols-3" id="myths"></div>
+      </div>
+    </section>
+
+    <!-- DONATION VISIT -->
+    <section class="section alt">
+      <div class="container split">
+        <div class="reveal">
+          <h2>What happens at a donation visit</h2>
+          <p class="muted">The whole visit takes about an hour. The donation itself is around ten minutes.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><h3>Registration</h3><p class="muted">Bring a photo ID. You confirm your details at the desk.</p></div>
+          <div class="step reveal" style="--d:.1s"><h3>Mini health check</h3><p class="muted">Staff check your pulse, blood pressure and haemoglobin with a finger prick.</p></div>
+          <div class="step reveal" style="--d:.2s"><h3>Donation</h3><p class="muted">You sit back while about 450 ml of blood is collected.</p></div>
+          <div class="step reveal" style="--d:.3s"><h3>Rest and refreshments</h3><p class="muted">Relax for 10 to 15 minutes with a drink and a snack before you leave.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container" style="max-width:780px">
+        <div class="section-head reveal"><h2>Frequently asked questions</h2></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">Does donating hurt?</button><div class="acc-a"><div><p>You feel a quick pinch when the needle goes in. After that most people feel little or nothing.</p></div></div></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">How much blood is taken?</button><div class="acc-a"><div><p>A standard whole-blood donation is about 450 ml, roughly 10% of the blood in an adult's body. Your body replaces the fluid within hours and red cells within weeks.</p></div></div></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">What should I do before donating?</button><div class="acc-a"><div><p>Eat a healthy meal, drink plenty of water, and get a good night's sleep. Avoid heavy exercise right after.</p></div></div></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">Why do hospitals ask for O-negative so often?</button><div class="acc-a"><div><p>O-negative red cells can be given to patients of any blood type, so they are used in emergencies when there is no time to test.</p></div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/learn.js"></script>
+</body>
+</html>

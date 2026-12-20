@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Become a donor | LifeFlow</title>
+  <meta name="description" content="Create your LifeFlow donor profile, choose your blood type and get alerts from partner hospitals.">
+  <meta name="theme-color" content="#b3122f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Become a donor</h1>
+      <p>Create your profile in a minute. We only alert you when your blood type can help.</p>
+    </div>
+  </section>
+
+  <main id="main" class="section" style="padding-top:2rem">
+    <div class="container auth-wrap">
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button role="tab" id="tabSignup" aria-selected="true" aria-controls="panelSignup">Sign up</button>
+        <button role="tab" id="tabLogin" aria-selected="false" aria-controls="panelLogin">Log in</button>
+      </div>
+
+      <!-- SIGN UP -->
+      <section id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" class="card">
+        <form id="signupForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" placeholder="e.g. Ayesha Khan"><span class="error"></span></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="error"></span></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 010 0123"><span class="error"></span></div>
+            <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"><span class="error"></span></div>
+
+            <div class="field full" id="typeField">
+              <span class="label" id="typeLabel">Your blood type</span>
+              <div class="bt-grid" id="signupTypes" role="group" aria-labelledby="typeLabel"></div>
+              <a href="learn.html#eligibility" style="font-size:.88rem">Not sure of your blood type?</a>
+              <span class="error"></span>
+            </div>
+
+            <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Where can you donate?"><span class="error"></span></div>
+            <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"><span class="error"></span></div>
+            <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" min="30" max="250" placeholder="e.g. 68"><span class="error"></span></div>
+            <div class="field"><label for="lastDonation">Last donation (optional)</label><input id="lastDonation" name="lastDonation" type="date"><span class="error"></span></div>
+
+            <div class="field full" id="eligNote" hidden></div>
+
+            <div class="field full">
+              <label class="check"><input type="checkbox" id="consent" name="consent"> <span>I agree to be contacted by partner hospitals about matching blood requests and confirm my details are accurate.</span></label>
+              <span class="error"></span>
+            </div>
+            <div class="field full"><button class="btn btn-primary btn-block" type="submit">Create my donor profile</button></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- LOG IN -->
+      <section id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" class="card" hidden>
+        <form id="loginForm" novalidate>
+          <div class="form-grid">
+            <div class="field full"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email"><span class="error"></span></div>
+            <div class="field full"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password"><span class="error"></span></div>
+            <div class="field full"><button class="btn btn-primary btn-block" type="submit">Log in</button></div>
+          </div>
+        </form>
+      </section>
+      <p class="muted" style="margin-top:1rem;font-size:.88rem">Demo project: accounts are stored only in this browser.</p>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

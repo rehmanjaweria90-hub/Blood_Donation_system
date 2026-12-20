@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeFlow | Donate blood and get alerted when a hospital needs you</title>
+  <meta name="description" content="Join LifeFlow, pick your blood type and get instant alerts from partner hospitals when someone nearby needs your blood.">
+  <meta property="og:title" content="LifeFlow | Blood donation, made instant">
+  <meta property="og:description" content="Register as a donor and get alerted the moment a partner hospital needs your blood type.">
+  <meta name="theme-color" content="#b3122f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <!-- ONE shared stylesheet for the whole site -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HERO: the interactive blood type picker is the first thing visitors touch -->
+  <section class="hero">
+    <span class="blob b1" data-parallax="0.15"></span>
+    <span class="blob b2" data-parallax="-0.1"></span>
+    <div class="container hero-grid">
+      <div class="hero-in">
+        <h1>Your blood type is someone's second chance.</h1>
+        <p class="lead">Sign up once, choose your blood type, and partner hospitals alert you the moment a patient needs a match.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="register.html">Become a donor</a>
+          <a class="btn btn-glass" href="requests.html">See live requests</a>
+        </div>
+        <p class="hero-note">Free to join. You choose when you are available.</p>
+      </div>
+
+      <div class="hero-pick" aria-labelledby="pickTitle">
+        <h2 id="pickTitle">Tap your blood type</h2>
+        <p class="muted">See who you can save.</p>
+        <svg class="drop" viewBox="0 0 200 260" aria-hidden="true">
+          <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b81"/><stop offset="1" stop-color="#8f0b25"/></linearGradient></defs>
+          <path d="M100 8C100 8 20 100 20 168a80 80 0 0 0 160 0C180 100 100 8 100 8Z" fill="url(#dg)"/>
+          <path d="M56 160c0-30 20-62 38-88" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <text id="dropType" x="100" y="190" text-anchor="middle" font-size="54" font-weight="800" fill="#fff" font-family="Bricolage Grotesque, Segoe UI, sans-serif">O+</text>
+        </svg>
+        <div class="bt-grid" id="heroTypes" role="group" aria-label="Choose your blood type"></div>
+        <div class="pick-result" id="pickResult" aria-live="polite"></div>
+      </div>
+    </div>
+    <!-- Animated heartbeat line along the bottom -->
+    <svg class="ecg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50H260l14-30 22 62 20-50 12 18H620l14-30 22 62 20-50 12 18H1200"/>
+    </svg>
+  </section>
+
+  <main id="main">
+    <!-- COMMUNITY STATS -->
+    <section class="section">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="grid cols-4">
+            <div><div class="stat-num" data-count="0" id="sDonors">0</div><div class="stat-label">registered donors</div></div>
+            <div><div class="stat-num" data-count="0" id="sLives">0</div><div class="stat-label">lives touched</div></div>
+            <div><div class="stat-num" data-count="0" id="sHosp">0</div><div class="stat-label">partner hospitals</div></div>
+            <div><div class="stat-num" data-count="0" id="sFul">0</div><div class="stat-label">requests fulfilled</div></div>
+          </div>
+          <p class="fine">Sample figures for this demo. They grow as you use the site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (a real sequence, so the numbered steps are meaningful) -->
+    <section class="section alt">
+      <div class="container split">
+        <div class="reveal">
+          <h2>From sign-up to saving a life in four steps</h2>
+          <p class="muted">No phone calls, no paperwork queues. Hospitals reach you, and you decide if you can go.</p>
+          <a class="btn btn-primary" href="register.html">Create your donor profile</a>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><h3>Create a profile</h3><p class="muted">Add your blood type, city, age and weight. It takes about a minute.</p></div>
+          <div class="step reveal" style="--d:.1s"><h3>Get matched alerts</h3><p class="muted">When a partner hospital posts a request your blood type can fill, you get a notification.</p></div>
+          <div class="step reveal" style="--d:.2s"><h3>Say "I can donate"</h3><p class="muted">Pick a time slot. The hospital sees your commitment and expects you.</p></div>
+          <div class="step reveal" style="--d:.3s"><h3>Donate and track it</h3><p class="muted">Log your donation, earn badges, and see when you can give again.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE REQUESTS PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2><span class="live-dot"></span>Needed right now</h2>
+          <p class="muted">The most urgent open requests from partner hospitals.</p>
+        </div>
+        <div id="homeRequests"></div>
+        <a class="btn btn-ghost" href="requests.html">View all requests</a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <h2>Built for donors and the hospitals that need them</h2>
+        </div>
+        <div class="grid cols-3">
+          <article class="card lift reveal"><div class="icon-badge" aria-hidden="true">🔔</div><h3>Instant hospital alerts</h3><p class="muted">Only requests your blood type can fill reach you, so every alert matters.</p></article>
+          <article class="card lift reveal" style="--d:.08s"><div class="icon-badge" aria-hidden="true">🩸</div><h3>Compatibility made clear</h3><p class="muted">See exactly who you can donate to and receive from, for every blood type.</p></article>
+          <article class="card lift reveal" style="--d:.16s"><div class="icon-badge" aria-hidden="true">⏱️</div><h3>Eligibility tracking</h3><p class="muted">A countdown shows when you can safely donate again after your last visit.</p></article>
+          <article class="card lift reveal"><div class="icon-badge" aria-hidden="true">🏥</div><h3>Hospital portal</h3><p class="muted">Hospitals post a request and instantly notify every eligible donor.</p></article>
+          <article class="card lift reveal" style="--d:.08s"><div class="icon-badge" aria-hidden="true">🏅</div><h3>Badges and history</h3><p class="muted">Keep a record of every donation and celebrate your milestones.</p></article>
+          <article class="card lift reveal" style="--d:.16s"><div class="icon-badge" aria-hidden="true">🌙</div><h3>Works on any screen</h3><p class="muted">Phone, tablet or desktop, with a dark mode for night-time emergencies.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (sample content) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal"><h2>Stories from our donors</h2></div>
+        <div class="grid cols-3">
+          <blockquote class="card quote reveal" style="margin:0">"I got an alert on my lunch break, replied in one tap, and was at the hospital in 30 minutes."<footer>Amna R.<span>O- donor, 6 donations</span></footer></blockquote>
+          <blockquote class="card quote reveal" style="margin:0; --d:.1s">"Seeing the countdown to my next donation keeps me on schedule. I have not missed one this year."<footer>Daniel K.<span>A+ donor, 4 donations</span></footer></blockquote>
+          <blockquote class="card quote reveal" style="margin:0; --d:.2s">"As a nurse, being able to post a request and watch donors commit in real time is a huge relief."<footer>Sister Maria L.<span>Hospital coordinator</span></footer></blockquote>
+        </div>
+        <p class="muted" style="text-align:center;margin-top:1rem;font-size:.85rem">Sample testimonials for the demo.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq">
+      <div class="container" style="max-width:780px">
+        <div class="section-head reveal"><h2>Quick answers</h2></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">Is donating blood safe?</button><div class="acc-a"><div><p>Yes. Trained staff use a new sterile needle and kit for every donor. Most people feel fine afterwards; drink water and rest for a few minutes.</p></div></div></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">How often can I donate?</button><div class="acc-a"><div><p>Whole blood donors usually wait at least 8 weeks (56 days) between donations. LifeFlow tracks this for you.</p></div></div></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">Who sees my details?</button><div class="acc-a"><div><p>Hospitals only see your name, blood type and phone after you choose "I can donate" on one of their requests.</p></div></div></div>
+        <div class="acc"><button class="acc-q" aria-expanded="false">I do not know my blood type. What now?</button><div class="acc-a"><div><p>A blood test at any lab or your first donation will tell you. Your donor card or medical records may also list it.</p></div></div></div>
+      </div>
+    </section>
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>One pint can help up to three people.</h2>
+          <p>Join thousands of donors who are ready when it matters.</p>
+          <a class="btn btn-glass" href="register.html" style="background:#fff;color:#8f0b25">Become a donor</a>
+          <img src="assets/heart-pulse.svg" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

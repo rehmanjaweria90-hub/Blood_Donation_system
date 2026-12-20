@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b3122f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <title>My dashboard | LifeFlow</title>
+  <meta name="description" content="Your donor dashboard: alerts from hospitals, eligibility countdown, donation history and badges.">
+  <meta name="robots" content="noindex">
+</head>
+<body data-page="dashboard">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 id="hello">Your dashboard</h1>
+      <p>Alerts from hospitals, your eligibility, and your donation history in one place.</p>
+    </div>
+  </section>
+
+  <main id="main" class="section" style="padding-top:1.5rem">
+    <div class="container dash-grid">
+
+      <!-- LEFT COLUMN: profile -->
+      <aside class="stack">
+        <section class="card profile" aria-labelledby="profTitle">
+          <div class="avatar" id="avatar" aria-hidden="true">LF</div>
+          <h2 id="profTitle" style="font-size:1.4rem;margin-bottom:.1rem">Donor</h2>
+          <p class="muted" id="profEmail"></p>
+          <dl id="profList"></dl>
+          <div class="row-between" style="margin-bottom:1rem">
+            <label for="availSwitch" style="font-weight:600">Available for alerts</label>
+            <span class="switch"><input type="checkbox" id="availSwitch"><span></span></span>
+          </div>
+          <button class="btn btn-ghost btn-block" id="logoutBtn" type="button">Log out</button>
+        </section>
+
+        <section class="card" aria-labelledby="eligTitle">
+          <h3 id="eligTitle">Next donation</h3>
+          <div class="ring-wrap">
+            <div class="ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120"><circle class="track" cx="60" cy="60" r="52"/><circle class="bar" id="ringBar" cx="60" cy="60" r="52"/></svg>
+              <div class="center"><div id="ringText">--<small id="ringSub">days</small></div></div>
+            </div>
+            <p id="eligText" class="muted" style="margin:0"></p>
+          </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT COLUMN -->
+      <div class="stack">
+        <div class="mini-stats">
+          <div class="card"><strong id="stDon">0</strong><span class="muted">donations</span></div>
+          <div class="card"><strong id="stLives">0</strong><span class="muted">lives helped (up to)</span></div>
+          <div class="card"><strong id="stPledges">0</strong><span class="muted">active commitments</span></div>
+        </div>
+
+        <!-- ALERTS -->
+        <section class="card" id="alerts" aria-labelledby="alertTitle">
+          <div class="row-between" style="flex-wrap:wrap;margin-bottom:1rem">
+            <h2 id="alertTitle" style="font-size:1.4rem;margin:0">Hospital alerts <span class="tag tag-critical" id="unreadTag" hidden></span></h2>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" id="devBtn" type="button">Enable device alerts</button>
+              <button class="btn btn-ghost btn-sm" id="readBtn" type="button">Mark all read</button>
+              <button class="btn btn-primary btn-sm" id="simBtn" type="button">Simulate an emergency</button>
+            </div>
+          </div>
+          <div id="notifList"></div>
+          <p class="muted" style="font-size:.85rem;margin:0">Tip: open the <a href="hospital.html" target="_blank" rel="noopener">hospital portal</a> in another tab, post a request, and watch an alert arrive here live.</p>
+        </section>
+
+        <!-- COMMITMENTS -->
+        <section class="card" aria-labelledby="pledgeTitle2">
+          <h2 id="pledgeTitle2" style="font-size:1.4rem">My commitments</h2>
+          <div id="pledgeList"></div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="card" aria-labelledby="histTitle">
+          <div class="row-between" style="margin-bottom:1rem">
+            <h2 id="histTitle" style="font-size:1.4rem;margin:0">Donation history</h2>
+            <button class="btn btn-primary btn-sm" id="logBtn" type="button">Log a donation</button>
+          </div>
+          <div class="table-wrap" id="histBox"></div>
+        </section>
+
+        <!-- BADGES -->
+        <section class="card" aria-labelledby="badgeTitle">
+          <h2 id="badgeTitle" style="font-size:1.4rem">Badges</h2>
+          <div class="badges" id="badges"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Log donation modal -->
+  <div class="modal" id="logModal" hidden role="dialog" aria-modal="true" aria-labelledby="logTitle">
+    <form class="modal-box" id="logForm" novalidate>
+      <h2 id="logTitle" style="font-size:1.5rem">Log a donation</h2>
+      <div class="form-grid">
+        <div class="field full"><label for="logHosp">Where did you donate?</label><select id="logHosp"></select></div>
+        <div class="field"><label for="logDate">Date</label><input id="logDate" type="date"><span class="error"></span></div>
+        <div class="field"><label for="logUnits">Units (pints)</label><input id="logUnits" type="number" min="1" max="2" value="1"></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit">Save donation</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

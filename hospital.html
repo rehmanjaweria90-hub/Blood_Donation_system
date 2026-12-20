@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b3122f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <title>Hospital portal | LifeFlow</title>
+  <meta name="description" content="Partner hospitals: post a blood request and instantly alert every matching, eligible donor.">
+</head>
+<body data-page="hospital">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Hospital portal</h1>
+      <p>Post a blood request and LifeFlow alerts every available donor whose blood type can help. Responses appear here in real time.</p>
+    </div>
+  </section>
+
+  <main id="main" class="section" style="padding-top:1.5rem">
+    <div class="container">
+
+      <!-- GATE: choose hospital + access code -->
+      <section class="card auth-wrap" id="gate" aria-labelledby="gateTitle">
+        <h2 id="gateTitle" style="font-size:1.5rem">Sign in as a partner hospital</h2>
+        <form id="gateForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="hospSel">Hospital</label><select id="hospSel"></select></div>
+            <div class="field"><label for="code">Access code</label><input id="code" type="password" autocomplete="off" placeholder="Enter access code"><span class="error"></span></div>
+            <div class="field full"><button class="btn btn-primary btn-block" type="submit">Open portal</button></div>
+          </div>
+        </form>
+        <p class="notice" style="margin-top:1rem">Demo access code: <b>HOSPITAL2026</b></p>
+      </section>
+
+      <!-- PORTAL -->
+      <div id="portal" hidden>
+        <div class="row-between" style="flex-wrap:wrap;margin-bottom:1.4rem">
+          <h2 id="portalName" style="margin:0;font-size:1.6rem"></h2>
+          <button class="btn btn-ghost btn-sm" id="gateOut" type="button">Sign out</button>
+        </div>
+
+        <div class="portal-grid">
+          <section class="card" aria-labelledby="newTitle">
+            <h3 id="newTitle">Post a blood request</h3>
+            <form id="reqForm" novalidate>
+              <div class="form-grid" style="grid-template-columns:1fr">
+                <div class="field" id="rtField"><span class="label" id="rtLabel">Blood type needed</span>
+                  <div class="bt-grid" id="reqTypes" role="group" aria-labelledby="rtLabel"></div><span class="error"></span></div>
+                <div class="field"><label for="units">Units needed</label><input id="units" type="number" min="1" max="20" value="2"><span class="error"></span></div>
+                <div class="field"><label for="urg">Urgency</label>
+                  <select id="urg"><option value="critical">Critical (needed within hours)</option><option value="urgent" selected>Urgent (today)</option><option value="normal">Planned (this week)</option></select></div>
+                <div class="field"><label for="note">Note for donors</label><textarea id="note" rows="3" maxlength="160" placeholder="e.g. Trauma unit, ask for the blood bank desk"></textarea></div>
+                <div class="notice" id="matchPreview" aria-live="polite">Choose a blood type to see how many donors will be alerted.</div>
+                <button class="btn btn-primary btn-block" type="submit">Send request and alert donors</button>
+              </div>
+            </form>
+          </section>
+
+          <section aria-labelledby="myReqTitle">
+            <h3 id="myReqTitle">Your active requests</h3>
+            <div id="myReqs"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/hospital.js"></script>
+</body>
+</html>
